@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Friends Gallery</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#74ebd5,#ACB6E5);
+}
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:linear-gradient(to right,#2c3e50,#3498db);
+    padding:15px 30px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    color:#f1c40f;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    padding:10px 15px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    background:white;
+    color:#3498db;
+}
+
+/* Hero Section */
+.hero{
+    text-align:center;
+    padding:40px 20px;
+    color:white;
+}
+
+.hero h1{
+    font-size:45px;
+    margin-bottom:10px;
+    text-shadow:2px 2px 8px rgba(0,0,0,0.3);
+}
+
+.hero p{
+    font-size:18px;
+}
+
+/* Counter */
+.counter{
+    text-align:center;
+    font-size:22px;
+    margin-bottom:20px;
+    color:#2c3e50;
+    font-weight:bold;
+}
+
+/* Gallery */
+.gallery-section{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+}
+
+.box{
+    width:300px;
+    height:500px;
+    overflow:hidden;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:0.4s;
+    cursor:pointer;
+    background:white;
+}
+
+.box:hover{
+    transform:scale(1.05);
+}
+
+.box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* Popup Image */
+#popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+#popup img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:10px;
+}
+
+/* Back To Top */
+#topBtn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#3498db;
+    color:white;
+    border:none;
+    padding:15px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+}
+
+/* Footer */
+footer{
+    background:#2c3e50;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+/* Mobile */
+@media(max-width:768px){
+    .navbar{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .box{
+        width:90%;
+        height:250px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">My Website</div>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about .html">Friends</a>
+            <a href="video.mp4">Video</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <section class="hero">
+        <h1>My Beautiful Memories With Friends ❤️</h1>
+        <p>Every picture tells a story and every story creates a memory.</p>
+    </section>
+
+    <div class="counter">
+        Total Photos: 12
+    </div>
+</header>
+
+<main>
+    <div class="gallery-section">
+
+        <div class="box">
+            <img src="7.jpeg" onclick="openImage(this.src)">
+        </div>
+
+        <div class="box">
+            <img src="8.jpeg" onclick="openImage(this.src)">
+        </div>
+
+        <div class="box">
+            <img src="9.jpeg" onclick="openImage(this.src)">
+        </div>
+
+        <div class="box">
+            <img src="10.jpeg" onclick="openImage(this.src)">
+        </div>
+
+        <div class="box">
+            <img src="12.jpeg" onclick="openImage(this.src)">
+        </div>
+
+        <div class="box">
+            <img src="20.jpeg" onclick="openImage(this.src)">
+        </div>
+
+        <div class="box">
+            <img src="13.jpeg" onclick="openImage(this.src)">
+        </div>
+
+        <div class="box">
+            <img src="22.webp" onclick="openImage(this.src)">
+        </div>
+
+        <div class="box">
+            <img src=" 11.jpeg" onclick="openImage(this.src)">
+        </div>
+
+        <div class="box">
+            <img src="16.jpeg" onclick="openImage(this.src)">
+        </div>
+
+        <div class="box">
+            <img src="19.jpeg" onclick="openImage(this.src)">
+        </div>
+
+        <div class="box">
+            <img src="21.jpeg" onclick="openImage(this.src)">
+        </div>
+
+    </div>
+</main>
+
+<!-- Image Popup -->
+<div id="popup" onclick="closeImage()">
+    <img id="popup-img">
+</div>
+
+<!-- Back To Top Button -->
+<button id="topBtn" onclick="topFunction()">⬆</button>
+
+<footer>
+    <p>&copy; 2026 My Website. All Rights Reserved.</p>
+    <p>Made with ❤️ by Monu Kumar</p>
+</footer>
+
+<script>
+function openImage(src){
+    document.getElementById("popup").style.display="flex";
+    document.getElementById("popup-img").src=src;
+}
+
+function closeImage(){
+    document.getElementById("popup").style.display="none";
+}
+
+function topFunction(){
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+</script>
+
+</body>
+</html>
